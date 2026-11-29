@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Umima Majeed – AI &amp; Computer Vision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF2F7;--surface:#FFFFFF;--ink:#14274E;--muted:#4A5B7A;--line:#CBD5E4;--box:#0A8F89;--hot:#D9822B;--hero-bg:#14274E;--hero-ink:#EEF2F7;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1730;--surface:#16264A;--ink:#EAF0FA;--muted:#A3B3D1;--line:#2B3F6B;--box:#3FD0C6;--hot:#F2A33A;--hero-bg:#09112A;--hero-ink:#EAF0FA;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D1730;--surface:#16264A;--ink:#EAF0FA;--muted:#A3B3D1;--line:#2B3F6B;--box:#3FD0C6;--hot:#F2A33A;--hero-bg:#09112A;--hero-ink:#EAF0FA;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,system-ui,sans-serif;line-height:1.15;margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;gap:1.25rem;flex-wrap:wrap;padding:1rem 0;font-weight:500;font-size:.95rem}
+nav a{text-decoration:none;color:var(--hero-ink);opacity:.85}nav a:hover{opacity:1;text-decoration:underline}
+.hero{background:var(--hero-bg);color:var(--hero-ink)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding:2rem 0 4rem}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:700;letter-spacing:-.02em}
+.role{font-size:1.2rem;margin:.9rem 0 1.4rem;color:var(--hero-ink);opacity:.9;max-width:34ch}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.7rem 1.3rem;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--hot)}
+.btn.p{background:var(--hot);color:#14274E}.btn.s{color:var(--hero-ink)}
+.frame{width:100%;height:auto;display:block}
+.frame .lbl{font:600 13px Figtree,sans-serif;fill:#14274E}
+section{padding:3.5rem 0}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:1.5rem;display:flex;align-items:center;gap:.7rem}
+h2::before{content:"";width:.9rem;height:.9rem;border:3px solid var(--box);flex:none}
+.lead{max-width:68ch;color:var(--muted)}
+.feature{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--box);border-radius:4px;padding:1.75rem}
+.feature h3{font-size:1.6rem;margin-bottom:.3rem}
+.meta{color:var(--muted);font-size:.95rem;margin:0 0 1rem}
+.pipe{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0;padding:0;list-style:none}
+.pipe li{border:2px solid var(--box);padding:.35rem .8rem;border-radius:3px;font-weight:600;font-size:.95rem;position:relative}
+.pipe li:not(:last-child)::after{content:"›";position:absolute;right:-.85rem;top:50%;transform:translateY(-50%);color:var(--hot);font-weight:700}
+.pipe li{margin-right:.5rem}
+ul.tight{margin:.5rem 0 0;padding-left:1.2rem}ul.tight li{margin:.3rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:1.4rem}
+.card h3{font-size:1.2rem;margin-bottom:.2rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:.8rem 0 0;padding:0;list-style:none}
+.tags li{font-size:.85rem;font-weight:500;border:1px solid var(--line);padding:.15rem .6rem;border-radius:3px;color:var(--muted)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem}
+.skills h3{font-size:1.05rem;margin-bottom:.4rem;color:var(--box)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.two ul{padding-left:1.2rem;margin:.3rem 0}.two li{margin:.4rem 0}
+.contact{background:var(--hero-bg);color:var(--hero-ink)}
+.contact h2::before{border-color:var(--hot)}
+.contact a{font-weight:600}.contact ul{list-style:none;padding:0;margin:1rem 0 0}.contact li{margin:.5rem 0}
+footer{padding:1.5rem 0 2rem;color:var(--muted);font-size:.9rem}
+@media (max-width:760px){.hero-grid,.two{grid-template-columns:1fr}.hero-grid{padding-bottom:2.5rem}}
+@media (prefers-reduced-motion:no-preference){.scan{animation:scan 5s ease-in-out infinite}@keyframes scan{0%,100%{transform:translateY(0)}50%{transform:translateY(250px)}}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+<nav aria-label="Sections"><a href="#about">About</a><a href="#fyp">Featured project</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+<div class="hero-grid">
+<div>
+<h1>Umima Majeed</h1>
+<p class="role">Computer science graduate building AI and computer vision systems that help people see their surroundings.</p>
+<div class="btns"><a class="btn p" href="#fyp">See my main project</a><a class="btn s" href="#contact">Get in touch</a></div>
+</div>
+<svg class="frame" viewBox="0 0 400 330" role="img" aria-label="Illustration of object detection boxes labelled chair, door and person">
+<rect x="10" y="10" width="380" height="310" fill="none" stroke="#EEF2F7" stroke-opacity=".25"/>
+<g fill="none" stroke="#F2A33A" stroke-width="4"><path d="M10 40V10h30M360 10h30v30M390 290v30h-30M40 320H10v-30"/></g>
+<rect class="scan" x="14" y="30" width="372" height="3" fill="#3FD0C6" opacity=".55"/>
+<g fill="none" stroke="#3FD0C6" stroke-width="3">
+<rect x="45" y="80" width="110" height="200"/><rect x="190" y="130" width="90" height="110"/><rect x="290" y="60" width="80" height="220"/></g>
+<g fill="#3FD0C6"><rect x="45" y="58" width="92" height="22"/><rect x="190" y="108" width="90" height="22"/><rect x="290" y="38" width="80" height="22"/></g>
+<text class="lbl" x="52" y="74">door 0.91</text><text class="lbl" x="197" y="124">chair 0.94</text><text class="lbl" x="297" y="54">person 0.97</text>
+<rect x="45" y="288" width="325" height="26" fill="#F2A33A"/><text class="lbl" x="55" y="306">Speaking: “Door ahead, chair on your right.”</text>
+</svg>
+</div>
+</div>
+</header>
+
+<main>
+<section id="about"><div class="wrap">
+<h2>About me</h2>
+<p class="lead">I’m a computer science graduate from the University of Engineering and Technology Lahore with a foundation in artificial intelligence, machine learning, deep learning and computer vision. I enjoy the full path from data analysis and model building to experiments that show whether a system actually works. My strongest work so far is an assistive mobile app that turns what a camera sees into spoken guidance for visually impaired users.</p>
+<ul class="tags" aria-label="Research interests"><li>Artificial Intelligence</li><li>Machine Learning</li><li>Deep Learning</li><li>Computer Vision</li></ul>
+</div></section>
+
+<section id="fyp"><div class="wrap">
+<h2>Featured project</h2>
+<article class="feature">
+<h3>Deep Learning Framework for Visually Impaired Users</h3>
+<p class="meta">Final year project, Sep 2025 – Jun 2026 · YOLOv8, TensorFlow Lite, Flutter, Firebase</p>
+<p>An AI-powered mobile app that helps visually impaired people understand indoor spaces. It recognizes surrounding objects from the live camera and tells the user what is there by voice.</p>
+<ol class="pipe" aria-label="How the app works"><li>Live camera</li><li>YOLOv8 detection</li><li>TensorFlow Lite on device</li><li>Spoken feedback</li></ol>
+<ul class="tight">
+<li>Integrated YOLOv8 object detection to identify objects from live camera input.</li>
+<li>Added text-to-speech so detected object labels become audio feedback.</li>
+<li>Built the app in Flutter and used TensorFlow Lite to support deployment on the phone.</li>
+<li>Used Firebase for user authentication and backend data management.</li>
+</ul>
+<p class="meta" style="margin-top:1.2rem"><strong>Research paper (in preparation):</strong> Voice-Assisted Indoor Navigation Using Deep Learning and Computer Vision. The work aims to support independence, mobility and safety through real-time environmental awareness and voice-guided assistance.</p>
+</article>
+</div></section>
+
+<section id="projects"><div class="wrap">
+<h2>More projects</h2>
+<div class="grid">
+<article class="card"><h3>Explainable Graph Neural Recommendation</h3><p class="meta">Jan – Apr 2024</p><p>A recommender that models user–item interactions with graph neural networks. I compared Matrix Factorization with LightGCN on MovieLens and evaluated with Recall@K, NDCG@K and Hit Rate.</p><ul class="tags"><li>GNN</li><li>LightGCN</li><li>MovieLens</li></ul></article>
+<article class="card"><h3>Email Spam Detector</h3><p class="meta">Nov 2024 – Jan 2025</p><p>A Multinomial Naive Bayes classifier using TF-IDF and CountVectorizer, evaluated on accuracy, precision, recall and F1-score. A Streamlit app demonstrates spam or ham classification in real time.</p><ul class="tags"><li>Python</li><li>TF-IDF</li><li>Streamlit</li></ul></article>
+<article class="card"><h3>Diabetes Prediction</h3><p class="meta">Sep – Nov 2024</p><p>A machine learning model that estimates diabetes risk from structured health data, covering cleaning, exploratory analysis, feature preparation, training and evaluation.</p><ul class="tags"><li>Machine learning</li><li>Data analysis</li></ul></article>
+<article class="card"><h3>Simple English Base Compiler</h3><p class="meta">Feb – May 2025</p><p>A compiler for a simplified English-based programming language, with lexical analysis, syntax analysis, parsing and error handling.</p><ul class="tags"><li>Compiler design</li></ul></article>
+<article class="card"><h3>Bakery Management System</h3><p class="meta">Sep – Dec 2024</p><p>A database-driven website for managing bakery products, customer information and orders, with a PHP and MySQL backend.</p><ul class="tags"><li>PHP</li><li>MySQL</li><li>HTML/CSS/JS</li></ul></article>
+</div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+<h2>Technical skills</h2>
+<div class="skills">
+<div><h3>Languages</h3><p>Python, C/C++, PHP</p></div>
+<div><h3>AI and ML frameworks</h3><p>PyTorch, Keras, TensorFlow, Scikit-learn</p></div>
+<div><h3>Libraries and tools</h3><p>NumPy, Matplotlib, Jupyter, Git, Firebase, MySQL, Streamlit</p></div>
+<div><h3>Areas</h3><p>Computer vision, AI and machine learning, AI-based analysis of images, video, sensor data (multi-channel time series) and sound</p></div>
+<div><h3>Development</h3><p>Mobile app development, website development</p></div>
+</div>
+</div></section>
+
+<section id="education"><div class="wrap">
+<h2>Education and recognition</h2>
+<div class="two">
+<div>
+<h3>BS Computer Science, 2022 – 2026</h3>
+<p class="meta">University of Engineering and Technology Lahore, Pakistan</p>
+<p>Courses: Programming Fundamentals, Artificial Intelligence, Intro to Deep Learning, Machine Learning, Calculus, Data Structures and Algorithms, Computer Organization and Assembly Language.</p>
+<h3 style="margin-top:1.5rem">Academic highlights</h3>
+<ul><li>College Topper, Punjab College for Women, Taunsa Campus (Sep 2022)</li><li>USAID merit-based scholarship recipient for BS Computer Science, HEC (Feb 2023)</li><li>Coursera 6-month license for professional learning, HEC (Sep 2025)</li></ul>
+</div>
+<div>
+<h3>Certifications</h3>
+<ul><li>Generative AI Application Developer Certificate, UETians Lahore Endowment Foundation</li><li>Advanced AI and Machine Learning Techniques and Capstone, Microsoft (Coursera)</li><li>Artificial Intelligence: An Overview, Politecnico di Milano (Coursera)</li><li>Introduction to AI and Machine Learning on Google Cloud, Google Cloud</li><li>Google Advanced Data Analytics Certificate, Coursera</li></ul>
+<h3 style="margin-top:1.5rem">Conferences and seminars</h3>
+<ul><li>International Webinar on Artificial Intelligence and Machine Learning Applications</li><li>Seminar on Knowledge Graphs and Recommender Systems</li><li>AI for Everyone Seminar Series by Coursera</li></ul>
+</div>
+</div>
+<p class="meta" style="margin-top:1.5rem">Languages: Urdu (mother tongue), English</p>
+</div></section>
+</main>
+
+<section id="contact" class="contact"><div class="wrap">
+<h2>Let’s talk</h2>
+<p>I’m open to research, internship and entry-level opportunities in AI, machine learning and computer vision.</p>
+<ul>
+<li>Email: <a href="mailto:2022cs801@student.uet.edu.pk">2022cs801@student.uet.edu.pk</a></li>
+<li>Phone: <a href="tel:+923276918087">+92-3276918087</a></li>
+<li>WeChat: UmimaM_Researcher</li>
+</ul>
+</div></section>
+<footer><div class="wrap">© Umima Majeed · University of Engineering and Technology Lahore, Pakistan</div></footer>
+</body>
+</html>
